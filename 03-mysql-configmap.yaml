@@ -1,0 +1,26 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mysql-configmap
+  namespace: db
+  labels:
+    app: db
+data:
+  init.sql: |
+    CREATE DATABASE IF NOT EXISTS `speedtest_telemetry`;
+    USE `speedtest_telemetry`;
+    CREATE TABLE `speedtest_users` (
+      `id` int(11) NOT NULL AUTO_INCREMENT,
+      `timestamp` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      `ip` text NOT NULL,
+      `ispinfo` text,
+      `extra` text,
+      `ua` text NOT NULL,
+      `lang` text NOT NULL,
+      `dl` text,
+      `ul` text,
+      `ping` text,
+      `jitter` text,
+      `log` longtext,
+      PRIMARY KEY (`id`)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
